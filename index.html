@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NASA Pictures</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #1c2940, #0a0f1c);
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .panel {
+            max-width: 960px;
+            margin: 0 auto 30px;
+            background: rgba(28, 37, 54, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.4);
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        input[type="date"],
+        input[type="number"] {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            width: 220px;
+            background: #2e3b55;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #467bff, #7aa8ff);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            scale: 1.04;
+            box-shadow: 0 0 12px rgba(70, 123, 255, 0.7);
+        }
+
+        #resultContainer {
+            max-width: 960px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.35);
+            backdrop-filter: blur(6px);
+            transition: 0.3s;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        }
+
+        img, iframe {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            border: 2px solid #ff3b3b !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .loader {
+            text-align: center;
+            padding: 20px;
+            color: #9ab3ff;
+            font-size: 18px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>NASA Astronomy Picture of the Day</h1>
+
+<div class="panel">
+    <div class="row">
+        <input id="oneDate" type="date">
+        <button onclick="getOnePicture()">Get picture</button>
+    </div>
+
+    <div class="row">
+        <input id="twoDate1" type="date">
+        <input id="twoDate2" type="date">
+        <button onclick="getPicturesByDates()">Get pictures (max 50 days)</button>
+    </div>
+
+    <div class="row">
+        <input id="count" type="number" placeholder="Random count">
+        <button onclick="getRandomPictures()">Random pictures</button>
+    </div>
+</div>
+
+<div id="resultContainer"></div>
+<div id="loader" class="loader"></div>
+
+<script src="nasa.js" defer></script>
+</body>
+</html>
